@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: employee-management-api
+    runtime: python
+    plan: free
+    
+    # Build configuration
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install -r requirements.txt
+    
+    # Start command - Uvicorn listens on 0.0.0.0 and uses PORT from environment
+    startCommand: >-
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port $PORT
+    
+    # Root directory (current directory is project root)
+    rootDir: .
+    
+    # Health check for Render (checks if app is running)
+    healthCheckPath: /health
+    healthCheckInterval: 30
+    
+    # Deployment settings
+    autoDeploy: false
